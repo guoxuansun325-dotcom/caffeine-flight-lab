@@ -53,13 +53,13 @@ h1{letter-spacing:-.04em}.photo{aspect-ratio:2.54}.photo img{top:-14%}
 </div>
 <div class="card pad block" id="traceCard">
 <div class="deck" id="ruler"><div class="buttons"><button class="prime" id="go">▶ Run</button><button id="restart" aria-label="Return to injection">↺</button><span class="vnum" id="elapsed"></span></div><div class="result"><input type="range" id="scrub" min="0" max="1000" value="360" aria-label="Scrub through the separation"><span class="small" id="endtime"></span></div></div>
-<canvas width="1920" height="414" id="lcArt" aria-label="Local solvent strength and position of both bands in the column"></canvas>
+<canvas width="1920" height="414" id="lcArt" aria-label="Local solvent strength and positions of injected bands in the column"></canvas>
 <div id="localData"></div><div class="metric" id="metrics"></div>
-<details id="pore"><summary>Inside a pore · <span id="mobile"></span></summary><svg viewBox="0 0 620 175" role="img" aria-label="Expected caffeine distribution in a pore" style="display:block;width:100%;background:#ecf7fb;border-radius:12px"><path d="M0 80H620V175H0Z" fill="#d0e9e6"/><g id="hair" stroke="#368985" fill="none" stroke-width="2"></g><g id="dots"></g><g font-family="Segoe UI" font-size="14" fill="#17485a"><text x="16" y="22">Flowing liquid →</text><text id="lig" x="15" y="166"></text></g></svg>
-<p id="mol" class="small"></p><p class="small">These 60 markers illustrate the equilibrium population at the band. Move the time slider to see the composition change. Each marker represents a fraction of the population. Exchange continues even at a constant ratio. Here B means acetonitrile.</p></details><div class="record"><div class="toolbar"><b>Chromatogram &nbsp; – &nbsp; [CAF_001]</b><small>MassLynx study &nbsp; / &nbsp; simulation</small></div>
+<details id="pore"><summary>Inside a pore · <span id="mobile"></span></summary><svg viewBox="0 0 620 175" role="img" aria-label="Expected caffeine distribution in a pore" style="display:block;width:100%;background:#ecf7fb;border-radius:12px"><path d="M0 80H620V175H0Z" fill="#d0e9e6"/><g id="hair" stroke="#368985" fill="none" stroke-width="2"></g><g id="dots"></g><g font-family="Segoe UI" font-size="14" fill="#17485a"><text x="16" y="22">Mobile phase in the pore</text><text id="lig" x="15" y="166"></text></g></svg>
+<p id="mol" class="small"></p><p class="small">Solutes diffuse into and out of the pores. Most axial flow occurs between particles. These 60 markers illustrate the equilibrium population at the band. Move the time slider to see the composition change. Each marker represents a fraction of the population. Exchange continues even at a constant ratio. Here B means acetonitrile.</p></details><div class="record"><div class="toolbar"><b>Chromatogram &nbsp; – &nbsp; [CAF_001]</b><small>MassLynx study &nbsp; / &nbsp; simulation</small></div>
 <div class="menu">File Edit Display Process Tools Window Help</div>
 <canvas width="1920" height="682" id="chrom" aria-label="Predicted chromatogram and moving time cursor"></canvas></div>
-<div class="deck block"><div class="buttons" id="display"><button class="on" data-x="0">Components</button><button data-x="1">Summed signal</button><button data-x="2">Caffeine MRM</button></div>
+<div class="deck block"><div class="buttons" id="display"><button class="on" data-x="0">Components</button><button data-x="1">Summed signal</button><button data-x="2">Standard · MRM</button></div>
 <button id="printButton">Print report</button></div>
 <p class="small" style="margin-top:12px" id="interpret"></p>
 </div>
@@ -72,8 +72,8 @@ h1{letter-spacing:-.04em}.photo{aspect-ratio:2.54}.photo img{top:-14%}
 <div class="slot block"><button id="iso">Isocratic</button><button class="on" id="grad">Gradient</button></div>
 <div class="controls" id="method"></div>
 <div class="guide" id="explain"></div>
-<details id="inject"><summary>Sample vial &amp; injection</summary><div id="sample"></div><p class="small">The shoulder is a teaching example. Check solubility and compatibility before changing a real sample diluent.</p></details>
-<div class="split"></div><div class="deck"><h3>Compare two runs</h3><button id="pin">Pin A</button></div><div class="small block" id="pinned">Pin a baseline, then change one variable. Its caffeine trace will remain on the chart.</div>
+<details id="inject"><summary>Sample vial &amp; injection</summary><div id="sample"></div><p class="small">The extra peak or shoulder is illustrative. Its centre is constrained to elute at or after the unretained marker. Check solubility and compatibility before changing a real sample diluent.</p></details>
+<div class="split"></div><div class="deck"><h3>Compare two runs</h3><button id="pin">Pin A</button></div><div class="small block" id="pinned">Pin a baseline, then change one variable. The dashed trace follows the current view.</div>
 <div class="buttons block"><button id="watch">Inspect a pore</button><button id="csv">Export CSV</button></div>
 </div>
 </div>
@@ -85,22 +85,22 @@ h1{letter-spacing:-.04em}.photo{aspect-ratio:2.54}.photo img{top:-14%}
 <div id="knobs"></div><div id="tip"><div id="stat" class="stat"></div><p id="desc" class="dim"></p></div>
 <div class="row dock"><button id="reset" class="smallbtn">Reset</button></div></div></aside>
 <section class="card pad ref"><h2>Can you predict the signal?</h2>
-<h3>01 &nbsp; Pressure</h3><p>Halve the particle diameter. Predict the pressure change at a fixed flow before moving the slider.</p>
-<h3>02 &nbsp; Electrospray</h3><p>Let a charged droplet shrink. Find the point at which charge repulsion overwhelms surface tension. The model stops at the instability. In the spray, repeated fission and solvent loss can lead to ion release by more than one route.</p>
+<h3>01 &nbsp; Pressure</h3><p>Keep the bed length, porosity, column diameter and viscosity fixed. Halve the particle diameter. Predict the pressure change at a fixed flow before moving the slider.</p>
+<h3>02 &nbsp; Electrospray</h3><p>Let a charged droplet shrink. Find the point at which charge repulsion overwhelms surface tension. The model flags the instability without simulating the daughter drops. In the spray, repeated fission and solvent loss can lead to ion release by more than one route.</p>
 <h3>03 &nbsp; Q1</h3><p>Try to transmit just the middle mass. The changing transverse field confines a range of trajectories. A single trajectory cannot predict the transmission efficiency of a real instrument.</p>
 <h3>04 &nbsp; Reaction monitoring</h3><p>Make both compounds give the same product ion. Can Q3 still distinguish them? Return to the workbench and change the column.</p>
 </section></main><div class="card pad block ref">
 <h3>Inside the method</h3>
 <details><summary>Why does retention change? From a separating funnel to a pore</summary>
-<p>A separating funnel helps explain a preference for two environments. A column repeatedly gives the solute access to a moving liquid and a stationary region. A C18 layer is tethered to silica. It contains solvent and has an interface where solutes may also adsorb. A picture of a single chemical bond breaking would miss both the distribution and the solvent dependence. <a href="https://pubmed.ncbi.nlm.nih.gov/21388628/">Molecular simulations of solvents at C18</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40512659/">Mobile-phase contributions to retention</a></p>
-<p>In the dilute, linear equilibrium limit, k = n<sub>s</sub>/n<sub>m</sub> = K V<sub>s</sub>/V<sub>m</sub> in a partition description. At constant composition, the average moving fraction is 1/(1+k), so t<sub>R</sub> = t<sub>M</sub>(1+k). This ideal clock starts at the column inlet and excludes the time from column outlet to detector. The 50 stationary and 10 mobile markers at 10% B on C18 illustrate k = 5. With t<sub>M</sub> = 0.50 min the retention time is 3.00 min. <a href="https://goldbook.iupac.org/terms/view/R05359">IUPAC definition of k</a></p>
+<p>A separating funnel helps explain a preference for two environments. A column repeatedly gives the solute access to a moving liquid and a stationary region. C18 chains are bonded to the support. The example uses an ethylene-bridged hybrid particle. It contains solvent and has an interface where solutes may also adsorb. A picture of a single chemical bond breaking would miss both the distribution and the solvent dependence. <a href="https://pubmed.ncbi.nlm.nih.gov/21388628/">Molecular simulations of solvents at C18</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40512659/">Mobile-phase contributions to retention</a></p>
+<p>In the dilute, linear equilibrium limit, k = n<sub>s</sub>/n<sub>m</sub> = K V<sub>s</sub>/V<sub>m</sub> in a partition description. At constant composition in this model, the mobile-phase fraction is 1/(1+k), so t<sub>R</sub> = t<sub>M</sub>(1+k). This ideal clock starts at the column inlet and excludes the time from column outlet to detector. The 50 stationary and 10 mobile markers at 10% B on C18 illustrate k = 5. With t<sub>M</sub> = 0.50 min the retention time is 3.00 min. <a href="https://goldbook.iupac.org/terms/view/R05359.html">IUPAC definition of k</a></p>
 <p>In reversed phase, increasing acetonitrile often favours remaining in the liquid. Both analyte solvation and the environment at the bonded layer change. This example assumes one analyte form and fixed temperature. For ionisable compounds, pH and buffer chemistry may dominate. The solvent dependence here cannot be transferred to every stationary phase or to HILIC.</p></details>
 <details><summary>Reproduce the model and check its limits</summary>
-<p>Let φ be the acetonitrile volume fraction. We use ln k = ln k<sub>10%</sub> − S(φ − 0.10). These coefficients are illustrative. A quantitative real method would require fitting data at several compositions and checking independent runs. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7821232/">den Uijl et al. on retention models</a></p>
+<p>Let φ be the acetonitrile volume fraction. We use ln k = ln k<sub>10%</sub> − S(φ − 0.10). These coefficients are illustrative. A quantitative real method would require fitting data at several compositions and checking independent runs. <a href="https://doi.org/10.1002/jssc.202000905">den Uijl et al. on retention models</a></p>
 <table><thead><tr><th>Phase</th><th>Caffeine k at 10% B</th><th>S</th><th>Interferent k at 10% B</th><th>S</th></tr></thead><tbody><tr><td>C18</td><td>5.00</td><td>ln(5)/0.20</td><td>5.16</td><td>8.10</td></tr><tr><td>Phenyl-hexyl</td><td>3.00</td><td>8.55</td><td>5.95</td><td>7.63</td></tr></tbody></table>
 <p>The column holds 0.20 mL of mobile phase. At flow F, t<sub>M</sub> = 0.20/F and t<sub>D</sub> = V<sub>D</sub>/F in consistent units. Dwell volume lies between the mixing point and column inlet. With normalised position x, φ<sub>local</sub> = φ<sub>pump</sub>(t − t<sub>D</sub> − x t<sub>M</sub>). The programme holds its initial composition at negative times and its final composition after the ramp. Each 0.001 min the model advances x by Δt/[t<sub>M</sub>(1 + k<sub>local</sub>)], shortening the last step to land at x = 1. The delay is already inside the model. Adding it again to t<sub>R</sub> would double count its effect. <a href="https://www.waters.com/nextgen/in/en/education/primers/preparative-liquid-chromatography-primer/method-scale-up.html">Waters on dwell volume</a></p>
-<p>Default C18 gradient 10 → 30% B in 1.50 min, 0.40 mL/min, dwell 80 µL. Caffeine arrives at 1.859 min and the model interferent at 1.879 min. At elution the local composition is 25.46% B. The pump has already reached 30% B. The front is treated as plug flow with no dispersion. Gradient focusing, solvent uptake, nonlinear loading and extra-column broadening are omitted.</p>
-<p>Widths are independent teaching inputs. Gaussian σ values start at 0.039 and 0.041 min and scale with the width factor and inverse flow. Baseline widths are approximated by 4σ. Resolution Rs = 2|t₂ − t₁|/(w₁ + w₂). The isocratic selectivity α is the larger k divided by the smaller. The width comparison, two-component response and injection distortion are illustrative. Signal amplitudes do not measure concentration. Caffeine MRM shows a standard without the model interferent. The software view is a simplified drawing based on the <a href="https://help.waters.com/content/dam/waters/en/support/usermanuals/2006/71500113203/71500113203ra.pdf#page=48">MassLynx chromatogram window</a>.</p></details>
+<p>Default C18 gradient 10 → 30% B in 1.50 min, 0.40 mL/min, dwell 80 µL. Caffeine arrives at 1.859 min and the model interferent at 1.879 min. At elution the local composition is 25.46% B. The pump has already reached 30% B. Times and percentages are rounded outputs of the 0.001 min stepper. At the continuous limit the predicted times are 1.85897 and 1.87841 min, with 25.453% B at caffeine elution. Using u = t − x t<sub>M</sub>, an independent check integrates 1/k[φ<sub>pump</sub>(u − t<sub>D</sub>)] from u = 0 to t<sub>R</sub> − t<sub>M</sub>. The result must equal t<sub>M</sub>. Across 2,592 band calculations on a test grid including steep and descending ramps, the largest absolute difference between the numerical and analytical times was 0.00331 min (0.20 s). This checks the solver only. It does not establish the accuracy of predictions for real samples. The front is treated as plug flow with no dispersion. Gradient focusing, solvent uptake, nonlinear loading and extra-column broadening are omitted.</p>
+<p>Widths are independent teaching inputs. Gaussian σ values start at 0.039 and 0.041 min and scale with the width factor and inverse flow. Baseline widths are approximated by 4σ. Resolution Rs = 2|t₂ − t₁|/(w₁ + w₂). The isocratic selectivity α is the larger k divided by the smaller. This two-solute metric and Rs are omitted for single-component standards. At extreme widths, Gaussian tails may extend ahead of the marker. <a href="https://goldbook.iupac.org/terms/view/P04465">IUPAC definition of peak resolution</a>. The width comparison, two-component response and injection distortion are illustrative. Signal amplitudes do not measure concentration. Standard · MRM shows a standard without the model interferent. The sum is displayed relative to the larger of unity and the maximum combined response across compared runs. The component and pure-standard plots use a fixed scale of 1 = 100%. CSV exports raw model responses for the selected sample, without the pinned run. An empty interferent field indicates a standard injection. The software view is a simplified drawing based on the <a href="https://help.waters.com/content/dam/waters/en/support/usermanuals/2006/71500113203/71500113203ra.pdf#page=48">MassLynx chromatogram window</a>.</p></details>
 <details><summary>What actually happened in a published column comparison?</summary>
 <p>Phenyl-hexyl and C18 offer different interaction environments. The solvent can change the contribution of aromatic interactions. Avoid assigning a universal elution order from a polarity ranking. <a href="https://pubmed.ncbi.nlm.nih.gov/16298191/">Effect of organic modifier on a phenyl phase</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/16806238/">Selectivity across 15 stationary phases</a></p>
 <p>These are experimental retention times from <a href="https://pure.bond.edu.au/ws/portalfiles/portal/36125386/Andy_Koh_Thesis.pdf#page=115">Andy Koh, Bond University, Table 15 and Figure 29</a>. They come from a separate study. The simulator uses independent parameters.</p>
@@ -115,9 +115,9 @@ h1{letter-spacing:-.04em}.photo{aspect-ratio:2.54}.photo img{top:-14%}
 <ul>
 <li>The pressure comparison fixes bed length, porosity, viscosity and superficial velocity. Only particle diameter changes. <a href="https://www.waters.com/nextgen/is/en/education/primers/beginner-s-guide-to-uplc/the-promise-of-small-particles.html">Waters on small particles</a> · <a href="https://help.waters.com/content/dam/waters/en/support/usermanuals/2020/715003737IVD/715003737ivdrd.pdf#page=21">Flow-through needle</a></li>
 <li>For an isolated spherical conducting droplet the Rayleigh limit is Q<sub>R</sub> = 8π√(ε₀ γ R³). Surface tension is fixed. Charge is held constant up to breakup. A post-breakup population is not calculated. The two ion formation models are limiting descriptions. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3134074/">Principles of electrospray ionisation</a> · <a href="https://pubs.rsc.org/en/content/articlehtml/2021/sc/d0sc05707j">Direct observations of ion emission</a></li>
-<li>The carrier field acts on ions, while much of the neutral gas continues along the lower path. In this triple quadrupole, the middle stage is a T-Wave collision cell. <a href="https://www.waters.com/nextgen/en/products/mass-spectrometry/mass-spectrometry-technologies/stepwave.html">StepWave</a> · <a href="https://help.waters.com/content/dam/waters/en/support/usermanuals/2020/715004599IVD/715004599IVDv03.pdf#page=24">Xevo ion optics, page 24</a></li>
-<li>Ideal quadrupole model with x″ + [a − 2q cos(2τ + 1.08)]x = 0 and the opposite sign for y. The coefficients scale inversely with m/z. Fourth-order Runge–Kutta, 160 steps per cycle, 18 cycles. Starting coordinates are (0.030, 0.022), with zero transverse velocity. Loss means either normalised coordinate reaches ±1. This finite test cannot establish infinite-time stability, transmission or mass resolution. <a href="https://www.pfeiffervacuum.com/no/en/knowledge/vacuum-technology/knowledge-book/6-mass-spectrometers-and-residual-gas-analysis/6.3-quadrupole-mass-spectrometers-%28qms%29.html">Quadrupole theory</a></li>
-<li>The MRM experiment uses illustrative signals and idealised pass or reject decisions. The film uses Waters' example channel 195.09 → 138.04. These instrument settings are not exact chemical masses. The nominal neutral loss is 57 Da. <a href="https://help.waters.com/content/dam/waters/en/support/familiarizationguide/2024/715007535/715007535v02.pdf#page=59">Waters, caffeine transition</a></li>
+<li>The electric field acts on ions, while much of the neutral gas continues along the lower path. In this triple quadrupole, the middle stage is a T-Wave collision cell. <a href="https://www.waters.com/nextgen/en/products/mass-spectrometry/mass-spectrometry-technologies/stepwave.html">StepWave</a> · <a href="https://help.waters.com/content/dam/waters/en/support/usermanuals/2020/715004599IVD/715004599IVDv03.pdf#page=24">Xevo ion optics, page 24</a></li>
+<li>Ideal quadrupole model with x″ + [a − 2q cos(2τ + 1.08)]x = 0 and the opposite sign for y. The coefficients scale inversely with m/z. Fourth-order Runge–Kutta, 160 steps per cycle, 18 cycles. Starting coordinates are (0.030, 0.022), with zero transverse velocity. Loss means either normalised coordinate reaches ±1. Transmitted here means surviving 18 cycles within a square numerical boundary. This finite test cannot establish infinite-time stability, transmission efficiency or mass resolution. <a href="https://pubmed.ncbi.nlm.nih.gov/19492304/">Douglas on quadrupole principles</a>. <a href="https://www.pfeiffervacuum.com/no/en/knowledge/vacuum-technology/knowledge-book/6-mass-spectrometers-and-residual-gas-analysis/6.3-quadrupole-mass-spectrometers-%28qms%29.html">Quadrupole theory</a></li>
+<li>The MRM experiment uses illustrative signals and idealised pass or reject decisions. The film uses Waters' example channel 195.09 → 138.04. These instrument settings are not exact chemical masses. The nominal neutral loss is 57 Da. For comparison, calculated monoisotopic m/z values are 195.0877 for protonated caffeine and 138.0662 after loss of C₂H₃NO. A matching transition alone cannot establish identity. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2583086/">Lange et al. on transition interferences</a>. <a href="https://help.waters.com/content/dam/waters/en/support/familiarizationguide/2024/715007535/715007535v02.pdf#page=59">Waters, caffeine transition</a></li>
 
 </ul></details></div>
 <script>
@@ -129,7 +129,7 @@ const defs=[
  ['UPLC','What does a smaller particle cost?',59.4,[['Particle diameter ratio',.4,1.6,.01,.5]]],
  ['Spray','When does the droplet break up?',135.92,[['Radius / initial radius',.20,1,.01,.5],['Charge / initial limit',.08,.95,.005,.345]]],
  ['Q1','Which trajectories stay inside?',257.72,[['Reference RF coefficient q',.64,.77,.001,.706],['Reference DC coefficient a',.16,.27,.001,.233]]],
- ['MRM','Can a second filter isolate caffeine?',306.8,[]]];
+ ['MRM','Can a second mass filter isolate caffeine?',306.8,[]]];
 function hold(){}
 let tabs=defs.map(([txt],i)=>{let el=document.createElement('button');el.textContent=txt;el.onclick=()=>{hold();choose(i)};$('tabs').append(el);return el});
 function choose(i){active=i;tabs.forEach((b,j)=>b.classList.toggle('on',i===j));let [name,question,t,controls]=defs[i];$('question').textContent=question;
@@ -144,7 +144,7 @@ function text(x,y,s,c=pale,sz=15,align='center'){g.fillStyle=c;g.textAlign=align
 function metric(s,t){$('stat').textContent=s;$('desc').textContent=t}
 function run(mz,q0,a0){const a=a0*195.09/mz,q=q0*195.09/mz,h=Math.PI/160,points=[];let r=[.03,.022,0,0];
  const f=(t,[x,y,u,v])=>{let k=a-2*q*Math.cos(2*t+1.08);return [u,v,-k*x,k*y]}, step=(v,h)=>r.map((p,i)=>p+h*v[i]);
- for(let j=0;j<=2880;j++){if(j%4===0)points.push(r.slice(0,2));if(Math.abs(r[0])>=1||Math.abs(r[1])>=1)return [points,Math.abs(r[0])>=1?'Lost on x':'Lost on y'];let t=j*h,b=f(t,r),c=f(t+h/2,step(b,h/2)),d=f(t+h/2,step(c,h/2)),e=f(t+h,step(d,h));r=r.map((x,i)=>x+h*(b[i]+2*c[i]+2*d[i]+e[i])/6)}
+ for(let j=0;j<=2880;j++){if(j%4===0||Math.abs(r[0])>=1||Math.abs(r[1])>=1)points.push(r.slice(0,2));if(Math.abs(r[0])>=1||Math.abs(r[1])>=1)return [points,Math.abs(r[0])>=1?'Lost on x':'Lost on y'];if(j===2880)break;let t=j*h,b=f(t,r),c=f(t+h/2,step(b,h/2)),d=f(t+h/2,step(c,h/2)),e=f(t+h,step(d,h));r=r.map((x,i)=>x+h*(b[i]+2*c[i]+2*d[i]+e[i])/6)}
  return [points,'Transmitted']}
 function paint(){g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,530,266);let [x,y]=params;
  if(active!=3)params.forEach((p,j)=>$('r'+j).textContent=p.toFixed(active===0?2:3));
@@ -153,11 +153,11 @@ function paint(){g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,530,266);let [x,y]=
  for(let i=0;i<12/z;i++)for(let k=0;k<7/z;k++){let cx=s+d*(i+.5+(k%2)*.5),cy=61+d*(k+.5)*.88;dot(cx,cy,d*.485,j?'#437884':'#455a6a');dot(cx-d*.1,cy-d*.1,d*.27,j?'#6999a1':'#6c7e8a')}
  g.restore();text(s+115,41,j?'Modified bed':'Reference bed');line([[s,211],[s+231,211]],dim,7);line([[s,211],[s+231/(6.25*z*z),211]],j?gold:aqua,7);text(s+115,245,(1/(z*z)).toFixed(2)+'× pressure',j?gold:aqua)}
  metric(pr.toFixed(2)+'× pressure drop','Try a ratio of 0.50. Shorter diffusion paths can sharpen peaks, but at fixed flow the pressure drop scales as the inverse square of particle diameter.')}
- if(active===1){let limit=Math.pow(x,1.5),cross=y>limit,r=106*x;dot(134,130,r+2,aqua);dot(134,130,r,'#14394d');
+ if(active===1){let limit=Math.pow(x,1.5),edge=Math.abs(y-limit)<1e-9,cross=y>limit+1e-9,r=106*x;dot(134,130,r+2,aqua);dot(134,130,r,'#14394d');
  for(let j=0;j<Math.round(y*48);j++){let a=j*2.4,d=r+(cross&&j%3===0?32:0);dot(134+d*Math.cos(a),130+d*Math.sin(a),3.4,gold)}
  text(134,135,'R',pale,15);text(278,49,'RAYLEIGH LIMIT',aqua,13,'left');
  for(let [j,v,c,s] of [[0,limit,aqua,'Capacity'],[1,y,gold,'Charge']]){let y0=93+68*j;text(278,y0,s,c,15,'left');text(510,y0,(100*v).toFixed(1)+'%',c,15,'right');line([[278,y0+19],[510,y0+19]],dim,8);line([[278,y0+19],[278+232*v,y0+19]],c,8)}
- text(394,235,'Capacity scales as R³ᐟ²',pale,15);metric(cross?'Above the stability limit':'Below the stability limit','At this charge the threshold radius is '+Math.pow(y,2/3).toFixed(3)+' of the initial radius. '+(cross?'The original drop cannot remain intact in this model.':'Reduce the radius without changing charge and watch the two bars cross.'))}
+ text(394,235,'Limit scales as R^1.5',pale,15);metric(edge?'At the Rayleigh limit':cross?'Above the stability limit':'Below the stability limit','At this charge the threshold radius is '+Math.pow(y,2/3).toFixed(3)+' of the initial radius. '+(cross?'The original drop cannot remain intact in this model.':'Reduce the radius without changing charge and watch the two bars cross.'))}
  if(active===2){let passed=[];[192,195.09,204].forEach((m,j)=>{let xx=92+j*173,yy=133,[pts,status]=run(m,x,y),color=status==='Transmitted'?gold:aqua;
  text(xx,31,'m/z '+m,pale,16);
  for(let k=0;k<4;k++){let a=k*tau/4;dot(xx+60*Math.cos(a),yy+60*Math.sin(a),19,'#718fa0');dot(xx+60*Math.cos(a),yy+60*Math.sin(a),16,'#324555')}
@@ -167,7 +167,7 @@ function paint(){g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,530,266);let [x,y]=
  if(active===3){$('q3').classList.toggle('on',!!x);$('same').classList.toggle('on',!!y);$('q3').textContent=x?'Q3 active':'Q3 bypassed';$('same').textContent=y?'Same fragment':'Other fragment';let overlap=!x||y;
  for(let [xx,s] of [[55,'Precursor'],[219,'Product'],[354,'Q3'],[482,'Detector']])text(xx,33,s,pale,14)
  for(let j=0;j<2;j++){let a=95+j*92,c=j?aqua:gold;line([[41,a],[j&&!overlap?353:490,a]],c,3);text(54,a-11,'195.09',c,15);text(219,a-11,!j||y?'138.04':'Other m/z',c,15);text(54,a+27,j?'Interference':'Caffeine',c,14);dot(353,a,7,c);text(473,a+25,j&&!overlap?'Blocked':'Counted',j&&!overlap?red:c)}
- metric(overlap?'Both signals reach the detector':'The interference is rejected',overlap?'Two compounds can produce the same transition. Compare retention time and independent evidence against a reference standard.':'Bypass Q3 or make both compounds yield the same product ion to see the limits of selectivity.')}
+ metric(overlap?'Both signals reach the detector':'The interference is rejected',overlap?'Both products pass if Q3 is bypassed. With Q3 active, a shared transition can still pass. Check retention and independent evidence against standards.':'Bypass Q3 or make both compounds yield the same product ion to see the limits of selectivity.')}
 }
 choose(0)
 </script><script>
@@ -195,12 +195,12 @@ function solve(M){
    if(dt<1e-9)break
    x+=dt/(tm*(1+k));t+=dt
   }
-  return {t,sig:(.039+.002*j)*M.width*.4/M.flow,a,at:time=>a[Math.min(Math.round(time*1000),a.length-1)]}
+  return {t,sig:(.039+.002*j)*M.width*.4/M.flow,a,at:time=>time>=t?a[a.length-1]:a[Math.min(Math.floor(time*1000),a.length-1)]}
  })
  const [c,h]=bands,rs=Math.abs(c.t-h.t)/(2*(c.sig+h.sig)),alpha=Math.max(c.a[0].k/h.a[0].k,h.a[0].k/c.a[0].k)
  const split=.39*clamp((M.dil-M.start-7)/50)*clamp((M.inj-3)/12)
  const bell=(t,p,s)=>Math.exp(-.5*((t-p)/s)**2)
- const caf=t=>(1-split)*bell(t,c.t,c.sig)+split/1.2*bell(t,c.t-5.25*c.sig,1.2*c.sig)
+ const caf=t=>(1-split)*bell(t,c.t,c.sig)+split/1.2*bell(t,Math.max(tm,c.t-5.25*c.sig),1.2*c.sig)
  const other=t=>.74*bell(t,h.t,h.sig)
  return {tm,td,phi,c,h,rs,alpha,caf,other,split,M:{...M},total:Math.max(tm*1.43,Math.max(c.t+5*c.sig,h.t+5*h.sig)*1.12)}
 }
@@ -223,7 +223,7 @@ function mount(id){
 function draw(){
  const {tm,td,phi,c:ca,h,rs}=model,T=Math.max(model.total,reference?.total||0),t=T*progress,pt=ca.at(t),ot=h.at(t)
  const mobile=1/(1+pt.k),n=Math.round(60*mobile)
- $('mobile').textContent=F(100*mobile,1)+'% in the flowing liquid'+(t>ca.t?' at exit':'')
+ $('mobile').textContent=F(100*mobile,1)+'% in the mobile phase'+(t>ca.t?' at exit':'')
  if($('hair').dataset.kind!=m.ph){
  $('hair').dataset.kind=m.ph
  $('lig').textContent=m.ph?'Phenyl-hexyl layer':'C18 layer'
@@ -231,17 +231,18 @@ function draw(){
  if($('dots').dataset.n!=n){
  $('dots').dataset.n=n
  $('dots').innerHTML=Array.from({length:60},(_,j)=>'<circle cx="'+(16+(j*137)%585)+'" cy="'+((j<n?33:92)+j*29%43)+'" r="4.5" stroke="white" fill="#ce5e19"/>').join('')}
- $('mol').textContent='About '+n+' in the flowing liquid and '+(60-n)+' near the surface. Local k = '+F(pt.k,2)+'. At this composition the band travels at '+F(100*mobile,1)+'% of the unretained marker speed.'
+ $('mol').textContent='About '+n+' in the mobile phase and '+(60-n)+' near the surface. Local k = '+F(pt.k,2)+'. At this composition the model predicts a band speed of '+F(100*mobile,1)+'% of the unretained marker speed.'
  $('scrub').value=Math.round(progress*1000);$('elapsed').textContent=F(t,2)+' min';$('endtime').textContent=F(T,2)+' min'
  {
  let {c,txt,line,dot}=mount('lcArt')
- const terminal=t>ca.t+.0001
+ const terminal=t>ca.t
  $('localData').innerHTML='B at pump, inlet and '+(terminal?'elution':'band')+'<br><strong>'+[phi(t),phi(t-td),pt.local].map(x=>F(100*x,1)+'%').join(' → ')+'</strong> &nbsp; · &nbsp; k = '+F(pt.k,2)
  const bar=(x,cap,s,color)=>{txt(x,38,cap,gray,20);txt(x+206,38,s,color,23,'right',680)}
  bar(13,'Pump B',F(phi(t)*100,1)+'%',purple);bar(253,'Inlet B',F(phi(t-td)*100,1)+'%',purple);bar(495,terminal?'Exit B':'Band B',F(pt.local*100,1)+'%',warm);bar(738,terminal?'Exit k':'Local k',F(pt.k,2),warm)
  c.save();c.beginPath();c.roundRect(36,67,884,76,14);c.clip()
  for(let i=0;i<223;i++){let f=phi(t-td-tm*i/221);c.fillStyle='hsl('+(179+112*Math.min(1,f/.6))+' 56% '+(91-48*f)+'%)';c.fillRect(36+4*i,65,4.1,80)}
- for(let j=0;j<2;j++){
+ for(let j=0;j<(mode===2?1:2);j++){
+  if(t>(j?h:ca).t)continue
   let y=90+32*j,x=36+884*(j?ot:pt).x,col=j?purple:warm
   for(let k=0;k<48;k++)dot(x+Math.sin(k*1.32)*k*.42,y+Math.sin(k*7)*9,2.45,col+'83')
   dot(x,y,10,'white');dot(x,y,7,col)
@@ -252,7 +253,7 @@ function draw(){
  for(const x of [33,924]){c.fillStyle='#608390';c.fillRect(x-6,64,12,82);c.fillStyle='#d8e1e6';c.fillRect(x,64,4,82)}
  txt(13,183,'Inlet',gray,20);txt(947,183,'Outlet',gray,20,'right')
  txt(98,183,'Caffeine   '+(terminal?'eluted':F(100*pt.x,0)+'%'),warm,21,'left',650)
- txt(400,183,'Interferent   '+(t>=h.t?'eluted':F(100*ot.x,0)+'%'),purple,21,'left',650)
+ if(mode!==2)txt(400,183,'Interferent   '+(t>=h.t?'eluted':F(100*ot.x,0)+'%'),purple,21,'left',650)
  txt(855,183,'tM  '+F(tm)+' min',gray,20,'right')
  }
  {
@@ -260,9 +261,10 @@ function draw(){
  const x0=67,w=853,y=274,sz=21
  c.fillStyle='#fff';c.fillRect(0,0,960,341);c.fillStyle='#243a96';c.fillRect(12,14,13,13)
  txt(35,28,mode===0?'CAF_001   /   Two predicted components':mode===1?'CAF_001   /   Composite response':'CAF_001   /   Caffeine standard',ink,sz)
- txt(937,28,mode===2?'ES+   195.09 > 138.04':'Predicted signal   /   %',ink,sz,'right')
+ txt(937,28,mode===2?'ES+   195.09 > 138.04':'Relative response   /   %',ink,sz,'right')
  let peak=1
- if(mode===1)for(let i=0;i<=900;i++){let z=T*i/900;peak=Math.max(peak,model.caf(z)+model.other(z))}
+ const signal=(m,z)=>m.caf(z)+(mode===1?m.other(z):0)
+  if(mode===1)for(let i=0;i<=1100;i++){let z=T*i/1100;peak=Math.max(peak,signal(model,z),reference?signal(reference,z):0)}
  for(let j=0;j<=10;j++){
   let x=x0+j*w/10;line(x,y,x,y+7,ink,1.5)
   if(!(j%2))txt(x,307,F(T*j/10,2),gray,19,'center')
@@ -271,10 +273,10 @@ function draw(){
  line(x0,79,x0,y,ink,1.7);line(x0,y,x0+w,y,ink,1.7);txt(920,334,'Time (min)',gray,18,'right')
  function curve(fn,col,ref=false){
   c.beginPath()
-  for(let j=0;j<=1100;j++){let z=T*j/1100;c.lineTo(x0+w*j/1100,y-3-178*fn(z)/peak-.61*Math.sin(j*8.91)-.72*Math.sin(j*32.93))}
+  for(let j=0;j<=1100;j++){let z=T*j/1100;c.lineTo(x0+w*j/1100,y-184*fn(z)/peak)}
   c.strokeStyle=col;c.lineWidth=ref?2.2:2.8;c.setLineDash(ref?[6,5]:[]);c.stroke();c.setLineDash([])
  }
- if(reference)curve(reference.caf,'#748997',true)
+ if(reference)curve(z=>signal(reference,z),'#748997',true)
  if(mode===0)curve(model.other,purple)
  curve(mode===1?z=>model.caf(z)+model.other(z):model.caf,mode===2?ink:warm)
  if(mode!==1){
@@ -282,7 +284,7 @@ function draw(){
   txt(x0+w*ca.t/T,76,F(ca.t),mode===0?warm:ink,22,close?'right':'center',650)
   if(mode===0)txt(x0+w*h.t/T,close?115:77,F(h.t),purple,22,close?'left':'center',650)
  }
- c.setLineDash([5,6]);line(x0+w*tm/T,95,x0+w*tm/T,y,gray,1.5);c.setLineDash([]);txt(x0+w*tm/T,116,'tM',gray,19,'center')
+ c.setLineDash([5,6]);line(x0+w*tm/T,95,x0+w*tm/T,y,gray,1.5);c.setLineDash([]);txt(x0+w*tm/T,175,'tM',gray,19,'center')
  let x=x0+w*progress;line(x,84,x,y,aqua,2);dot(x,84,4.8,aqua)
  }
 }
@@ -295,12 +297,12 @@ function refresh(){
  }
  ;['c18','ph','iso','grad'].forEach((id,i)=>$(id).classList.toggle('on',!![!m.ph,m.ph,!m.grad,m.grad][i]))
  let {tm,td,c,h,rs,split,alpha}=model
- const vals=[['Caffeine tR',F(c.t)+' min'],['Interferent tR',F(h.t)+' min'],[split?'Nominal Rs':'Resolution Rs',F(rs,2)],[m.grad?'Dwell time tD':'Selectivity α',m.grad?F(td)+' min':F(alpha)]]
+ const vals=mode===2?[['Injection','Standard'],[split?'Nominal tR':'Caffeine tR',F(c.t)+' min'],['Hold-up tM',F(tm)+' min'],[m.grad?'Dwell time tD':'Retention k',m.grad?F(td)+' min':F(c.a[0].k,2)]]:[[split?'Nominal tR':'Caffeine tR',F(c.t)+' min'],['Interferent tR',F(h.t)+' min'],[split?'Nominal Rs':'Resolution Rs',F(rs,2)],[m.grad?'Dwell time tD':'Selectivity α',m.grad?F(td)+' min':F(alpha)]]
  $('metrics').innerHTML=vals.map(([a,b])=>'<div>'+a+'<strong>'+b+'</strong></div>').join('')
  const k=c.a[0].k
- $('explain').innerHTML=m.grad?'<b>'+m.start+' → '+m.end+'% B</b> &nbsp;·&nbsp; B is acetonitrile in water. The change reaches the inlet after <b>'+F(td*60,1)+' s</b>. The band encounters each new composition later. Drag the time slider to compare all three readings.':'<b>k = '+F(k,2)+'</b> &nbsp;·&nbsp; The tracer spends '+F(100/(1+k),1)+'% of its time moving. At fixed composition, tR = '+F(tm)+' × (1 + '+F(k,2)+') ≈ <b>'+F(c.t)+' min</b>.'
- $('interpret').textContent=(split?'A strong injection plug produces a simulated shoulder. The tabulated tR and Rs refer to undistorted bands. ':mode===2?'The model interferent is absent from this reference injection. Peak timing still follows the current method. ':rs<1.5?'The two components overlap in this model. Inspect the summed trace before assuming a single peak is pure. ':'The model peaks are separated. Check the sample matrix, a reference standard and a blank before interpreting a real trace. ')+(mode===2?'MRM here shows the caffeine standard alone. ':'')+(reference?'Dashed gray shows caffeine in pinned run A. ':'')+'The full curve is a forecast. The vertical cursor follows elapsed time.'
- $('pinned').innerHTML=reference?'<b>A</b> &nbsp;'+(reference.M.ph?'Phenyl-hexyl':'C18')+' · '+reference.M.start+(reference.M.grad?' → '+reference.M.end:'')+'% B · '+F(reference.c.t)+' min<br>Change in tR &nbsp;'+F(c.t-reference.c.t)+' min &nbsp; / &nbsp; ΔRs '+F(rs-reference.rs,2):'Pin a baseline, then change one variable. Its caffeine trace will remain on the chart.'
+ $('explain').innerHTML=m.grad&&m.start!==m.end?'<b>'+m.start+' → '+m.end+'% B</b> &nbsp;·&nbsp; B is acetonitrile in water. The gradient starts at the inlet after <b>'+F(td*60,1)+' s</b>. Only compositions that catch the band before elution can change its retention. Drag the time slider to compare all three readings.':'<b>k = '+F(k,2)+'</b> &nbsp;·&nbsp; At equilibrium, '+F(100/(1+k),1)+'% of the tracer population is in the mobile phase. At fixed composition, tR = '+F(tm)+' × (1 + '+F(k,2)+') ≈ <b>'+F(c.t)+' min</b>.'
+ $('interpret').textContent=(split?'A strong injection plug adds a distorted component. Tabulated values describe undistorted bands. ':mode===2?'Peak timing follows the selected method. ':rs<1.5?'Rs is below the illustrative 1.5 threshold. Inspect the summed trace before assuming a single peak is pure. ':'The undistorted peaks meet the illustrative Rs ≥ 1.5 criterion. Check the sample matrix, a reference standard and a blank before interpreting a real trace. ')+(mode===2?'MRM models a separate injection of pure caffeine. Resolution requires a second compound. ':'')+(reference?(mode===1?'Dashed grey shows the sum for run A on the same scale. ':'Dashed grey shows caffeine in run A. '):'')+'The full curve is a forecast. The vertical cursor follows elapsed time.'
+ $('pinned').innerHTML=reference?'<b>A</b> &nbsp;'+(reference.M.ph?'Phenyl-hexyl':'C18')+' · '+reference.M.start+(reference.M.grad?' → '+reference.M.end:'')+'% B · '+F(reference.c.t)+' min<br>Change in tR &nbsp;'+F(c.t-reference.c.t)+' min'+(mode===2?'':' &nbsp; / &nbsp; ΔRs '+F(rs-reference.rs,2)):'Pin a baseline, then change one variable. The dashed trace follows the current view.'
  $('pin').textContent=reference?'Clear A':'Pin A'
  document.querySelectorAll('#display button').forEach((e,i)=>e.classList.toggle('on',mode===i));draw()
 }
@@ -332,17 +334,17 @@ $('printButton').onclick=()=>{
  window.print()
 }
 $('csv').onclick=()=>{
- const a=['phase,start_B_pct,end_B_pct,ramp_min,flow_mL_min,dwell_uL,diluent_B_pct,injection_uL,width_factor,time_min,pump_B_pct,inlet_B_pct,caffeine_position,caffeine_local_B_pct,caffeine_local_k,caffeine_response,interferent_response']
+ const a=['injection_type,phase,start_B_pct,end_B_pct,ramp_min,flow_mL_min,dwell_uL,diluent_B_pct,injection_uL,width_factor,time_min,pump_B_pct,inlet_B_pct,caffeine_position,caffeine_local_B_pct,caffeine_local_k,caffeine_response,interferent_response']
  for(let j=0;j<=1000;j++){let t=j*model.total/1000,z=model.c.at(t),out=t>model.c.t
- a.push([m.ph?'phenyl-hexyl':'C18',m.start,m.grad?m.end:m.start,m.grad?m.ramp:0,m.flow,m.vol,m.dil,m.inj,m.width,F(t,5),F(model.phi(t)*100),F(model.phi(t-model.td)*100),F(z.x,5),out?'':F(z.local*100),out?'':F(z.k,5),F(model.caf(t),7),F(model.other(t),7)].join(','))}
+ a.push([mode===2?'caffeine_standard':'mixture',m.ph?'phenyl-hexyl':'C18',m.start,m.grad?m.end:m.start,m.grad?m.ramp:0,m.flow,m.vol,m.dil,m.inj,m.width,F(t,5),F(model.phi(t)*100),F(model.phi(t-model.td)*100),F(z.x,5),out?'':F(z.local*100),out?'':F(z.k,5),F(model.caf(t),7),mode===2?'':F(model.other(t),7)].join(','))}
  let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([a.join('\n')],{type:'text/csv'}));link.download='Caffeine_simulation.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
 const cases=[
  ['A peak at the front','The caffeine peak is too close to the unretained marker. Keep flow constant. Which change will increase retention here?',{grad:0,start:45,dil:5},['Increase acetonitrile','Reduce acetonitrile to 10%','Use a smaller injection'],1,{start:10},'Lowering the organic fraction increases k in this reversed-phase model. Compare tR with tM. Slowing the pump would lengthen both times without improving isocratic k.'],
  ['One peak or two?','The summed signal looks like a single peak. Which experiment tests whether the stationary phase changes relative retention?',{},['Increase injection volume','Switch to phenyl-hexyl','Raise the detector gain'],1,{ph:1},'Use the same gradient and geometry. Both solutes experience a new surface, but their k values shift differently. A real screen can improve or worsen resolution. Compare Components with Summed signal.'],
  ['The pump changed first','The gradient starts at injection. The same programme runs on a system with a larger mixer. What changes if dwell volume alone increases?',{vol:20},['The marker slows down','The inlet sees the gradient sooner','The inlet sees the gradient later'],2,{vol:200},'Dwell time is volume divided by flow. The marker is governed by column hold-up volume, so tM stays fixed. Compare Pump B, Inlet B and Band B at the same time.'],
- ['One standard, two peaks','A large injection gives a shoulder even in a pure standard. What control isolates a mismatch with the initial solvent?',{inj:18,dil:85},['Match the diluent to 10% B at fixed mass and volume','Change the column and the flow','Assume a second compound'],0,{dil:10},'A strong plug can disrupt focusing at the column inlet. Check solubility before matching the initial mobile phase. If distortion persists, examine load, connections, the injection path and the column.'],
- ['Why did resolution fall?','Two centres are far apart but the bands are broad. At fixed centres, which change increases resolution?',{ph:1,width:2.5},['Broaden both peaks','Increase the signal gain','Narrow both peaks'],2,{width:1},'Resolution measures centre spacing relative to widths. This intervention isolates width mathematically. In practice, investigate dispersion, injection and column efficiency separately.'],
+ ['One standard, two peaks','A large injection distorts the peak even in a pure standard. What control isolates a mismatch with the initial solvent?',{inj:18,dil:85},['Match the diluent to 10% B at fixed mass and volume','Change the column and the flow','Assume a second compound'],0,{dil:10},'A strong plug can disrupt focusing at the column inlet. Check solubility before matching the initial mobile phase. If distortion persists, examine load, connections, the injection path and the column.'],
+ ['Why did resolution fall?','Two centres are apart but the bands are broad. At fixed centres, which change increases resolution?',{ph:1,width:2.5},['Broaden both peaks','Increase the signal gain','Narrow both peaks'],2,{width:1},'Resolution measures centre spacing relative to widths. This intervention isolates width mathematically. In practice, investigate dispersion, injection and column efficiency separately.'],
  ['No gradient at the band yet','The inlet gradient is shallow. If the final composition is reached sooner at the same flow, what happens in this particular example?',{ramp:4.5},['Caffeine elutes earlier','The dwell volume falls','The flow doubles'],0,{ramp:.75},'A steeper ramp increases the organic fraction around caffeine earlier, decreasing its local k. Retention and resolution are separate outcomes. Read the change in both.']
 ]
 function setCase(i){
